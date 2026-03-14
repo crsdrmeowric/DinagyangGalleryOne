@@ -1,0 +1,727 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300&family=DM+Sans:wght@300;400;500&display=swap');
+
+/* ============================================================
+   ROOT & RESET
+   ============================================================ */
+:root {
+    --bg:        #080608;
+    --accent:    #ff4d00;
+    --gold:      #f9c74f;
+    --smoke:     rgba(255, 255, 255, 0.06);
+    --ease:      cubic-bezier(0.165, 0.84, 0.44, 1);
+    --transition: all 0.5s var(--ease);
+}
+
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg);
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* ── Cinematic background ── */
+body::before {
+    content: "";
+    position: fixed;
+    inset: -5%;
+    background-image: url('dinagyangwall.jpg');
+    background-size: cover;
+    background-position: center;
+    filter: blur(20px) brightness(0.15) saturate(0.8);
+    z-index: -2;
+    pointer-events: none;
+}
+
+/* ── Film grain overlay ── */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9000;
+    opacity: 0.4;
+}
+
+/* ============================================================
+   NAVBAR
+   ============================================================ */
+.navbar-custom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 8%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: linear-gradient(to bottom, rgba(8,6,8,0.95) 0%, rgba(8,6,8,0.6) 100%);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    transition: var(--transition);
+}
+
+.logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 0.15em;
+    color: #fff;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 40px;
+}
+
+.nav-links a {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.4);
+    text-decoration: none;
+    transition: var(--transition);
+    position: relative;
+    padding-bottom: 4px;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--accent);
+    transition: width 0.4s var(--ease);
+}
+
+.nav-links a:hover {
+    color: #fff;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero {
+    text-align: center;
+    padding: 100px 20px 40px;
+    position: relative;
+}
+
+/* Decorative side lines */
+.hero::before,
+.hero::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 1px;
+    height: 80px;
+    background: linear-gradient(to bottom, transparent, var(--accent), transparent);
+    transform: translateY(-50%);
+    opacity: 0.5;
+}
+.hero::before { left: 8%; }
+.hero::after  { right: 8%; }
+
+.hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 12vw, 9rem);
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    line-height: 0.9;
+    background: linear-gradient(135deg, #ff4d00 0%, var(--gold) 50%, #ff4d00 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shine 5s linear infinite, subtleGlow 6s ease-in-out infinite;
+}
+
+.hero h1:hover {
+    animation: shine 2s linear infinite, subtleGlow 3s ease-in-out infinite;
+    cursor: default;
+}
+
+.herop {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(0.9rem, 2vw, 1.15rem);
+    color: rgba(255, 255, 255, 0.4);
+    margin-top: 16px;
+    letter-spacing: 0.03em;
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.7;
+    animation: fadeInUp 1s 0.4s var(--ease) both;
+}
+
+@keyframes shine {
+    to { background-position: 200% center; }
+}
+
+@keyframes subtleGlow {
+    0%, 100% { filter: drop-shadow(0 0 20px rgba(255, 77, 0, 0.5)); }
+    50%       { filter: drop-shadow(0 0 35px rgba(249, 199, 79, 0.5)); }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(25px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   HOME PAGE — VIEWPORT LOCKED (no scroll)
+   ============================================================ */
+body:has(.album-container) {
+    overflow: hidden;
+    height: 100vh;
+}
+
+body:has(.album-container) .hero {
+    padding: 32px 20px 16px;
+}
+
+body:has(.album-container) .hero::before,
+body:has(.album-container) .hero::after {
+    display: none;
+}
+
+body:has(.album-container) .hero h1 {
+    font-size: clamp(2rem, 6vw, 5.5rem);
+}
+
+body:has(.album-container) .herop {
+    font-size: clamp(0.75rem, 1.2vw, 0.95rem);
+    margin-top: 8px;
+}
+
+/* ============================================================
+   ALBUM GRID
+   ============================================================ */
+.album-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    padding: 12px 8% 24px;
+    height: calc(100vh - var(--nav-h, 73px) - var(--hero-h, 140px) - 40px);
+}
+
+/* Dim siblings on hover — CSS only */
+.album-container:hover .card:not(:hover) {
+    filter: blur(3px) brightness(0.35) grayscale(100%);
+    transform: scale(0.97);
+}
+
+.card {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    height: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    transition: var(--transition);
+    text-decoration: none;
+    background: #111;
+    animation: cardReveal 0.9s var(--ease) both;
+}
+
+/* Staggered card entrance */
+.card:nth-child(1) { animation-delay: 0.05s; }
+.card:nth-child(2) { animation-delay: 0.15s; }
+.card:nth-child(3) { animation-delay: 0.25s; }
+.card:nth-child(4) { animation-delay: 0.35s; }
+
+@keyframes cardReveal {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(100%) brightness(0.8);
+    transition: transform 0.7s var(--ease), filter 0.7s var(--ease);
+}
+
+/* Fire-tinted bottom overlay — always present, reveals on hover */
+.card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(255, 77, 0, 0.35) 0%,
+        transparent 50%
+    );
+    opacity: 0;
+    transition: opacity 0.5s var(--ease);
+}
+
+.album-container .card:hover {
+    transform: scale(1.04);
+    z-index: 10;
+    border-color: rgba(255, 77, 0, 0.5);
+    box-shadow:
+        0 0 0 1px rgba(255,77,0,0.2),
+        0 30px 60px rgba(0, 0, 0, 0.7),
+        0 0 40px rgba(255, 77, 0, 0.15);
+}
+
+.card:hover img {
+    transform: scale(1.08);
+    filter: grayscale(0%) brightness(1.05);
+}
+
+.card:hover::after {
+    opacity: 1;
+}
+
+/* ============================================================
+   ABOUT PAGE
+   ============================================================ */
+.about-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: calc(100vh - 80px - 100px);
+    padding: 0;
+    overflow: hidden;
+}
+
+.about-page .container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.about-page .row {
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+}
+
+.about-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    background: linear-gradient(135deg, #ff4d00, var(--gold), #ff4d00);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shine 5s linear infinite;
+}
+
+.about-card {
+    animation: fadeInUp 1.2s ease-out forwards;
+}
+
+.profile-img {
+    width: 100%;
+    height: 450px;
+    object-fit: cover;
+    border-radius: 8px;
+    filter: grayscale(40%) brightness(0.9);
+    display: block;
+    animation: float 6s ease-in-out infinite;
+    transition: filter 0.6s ease, box-shadow 0.6s ease !important;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.profile-img:hover {
+    filter: grayscale(0%) brightness(1.05);
+    box-shadow: 0 30px 70px rgba(255, 77, 0, 0.3);
+}
+
+@keyframes float {
+    0%   { transform: translateY(0px); }
+    50%  { transform: translateY(-12px); }
+    100% { transform: translateY(0px); }
+}
+
+/* ============================================================
+   SOCIAL ICONS
+   ============================================================ */
+.social-icon {
+    text-decoration: none !important;
+    display: inline-block;
+    transition: var(--transition);
+}
+
+.social-icon i {
+    font-size: 1.6rem;
+    color: rgba(255, 255, 255, 0.5);
+    transition: var(--transition);
+}
+
+.social-icon:hover i {
+    transform: translateY(-5px) scale(1.15);
+}
+
+.social-icon:hover .fa-instagram  { color: #E1306C; }
+.social-icon:hover .fa-facebook-f { color: #1877F2; }
+.social-icon:hover .fa-envelope   { color: var(--gold); }
+
+/* ============================================================
+   PROJECT PAGE
+   ============================================================ */
+.project-page .container {
+    min-height: calc(100vh - 80px);
+    display: flex;
+    align-items: center;
+}
+
+.project-image-container {
+    width: 100%;
+    max-height: 70vh;
+    border-radius: 12px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    transition: var(--transition);
+}
+
+.project-image-container:hover {
+    border-color: rgba(255, 77, 0, 0.3);
+    box-shadow: 0 0 60px rgba(255, 77, 0, 0.1);
+}
+
+.project-main-img {
+    width: 100%;
+    height: 100%;
+    max-height: 65vh;
+    object-fit: cover;
+    border-radius: 6px;
+    display: block;
+    filter: grayscale(20%);
+    transition: filter 0.6s var(--ease), transform 0.6s var(--ease);
+}
+
+.project-image-container:hover .project-main-img {
+    filter: grayscale(0%);
+    transform: scale(1.02);
+}
+
+.project-details {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 2rem;
+    animation: fadeInUp 0.8s 0.2s var(--ease) both;
+}
+
+.category-tag {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--accent);
+    text-transform: uppercase;
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+}
+
+.project-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    letter-spacing: 0.04em;
+    font-weight: 400;
+    color: #fff;
+    line-height: 1;
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.button-group {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 12px;
+    margin-top: 30px;
+    width: 100%;
+}
+
+.btn-back,
+.btn-artist-sub {
+    width: auto !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 28px;
+    border-radius: 4px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-decoration: none !important;
+    transition: var(--transition);
+    white-space: nowrap;
+    text-transform: uppercase;
+}
+
+.btn-back {
+    color: rgba(255,255,255,0.7) !important;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.btn-back:hover {
+    background: #fff;
+    color: #000 !important;
+    border-color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+.btn-artist-sub {
+    background: linear-gradient(135deg, var(--accent), var(--gold));
+    color: #000 !important;
+    border: none;
+}
+
+.btn-artist-sub:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(255, 77, 0, 0.4);
+    filter: brightness(1.1);
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.main-footer {
+    padding: 50px 8% 36px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    background: linear-gradient(to top, rgba(8,6,8,0.9), transparent);
+    backdrop-filter: blur(10px);
+    margin-top: 50px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.footer-content p {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.3);
+    font-size: 0.95rem;
+}
+
+.footer-socials {
+    display: flex;
+    gap: 28px;
+}
+
+.footer-socials a {
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.3);
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    transition: var(--transition);
+    position: relative;
+    padding-bottom: 3px;
+}
+
+.footer-socials a::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 1px;
+    background: var(--accent);
+    transition: width 0.3s var(--ease);
+}
+
+.footer-socials a:hover {
+    color: #fff;
+}
+
+.footer-socials a:hover::after {
+    width: 100%;
+}
+
+.scroll-top {
+    text-decoration: none;
+    color: rgba(255,255,255,0.25);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: var(--transition);
+}
+
+.scroll-top:hover {
+    color: #fff;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 768px) {
+    /* Restore scroll on mobile */
+    body:has(.album-container) {
+        overflow: auto;
+        height: auto;
+    }
+
+    body:has(.album-container) .hero {
+        padding: 50px 20px 16px;
+    }
+
+    .album-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        padding: 16px 5% 60px;
+        height: auto;
+    }
+
+    .card {
+        aspect-ratio: 3 / 4;
+        height: auto;
+    }
+
+    .hero {
+        padding: 60px 20px 20px;
+    }
+
+    .hero::before,
+    .hero::after {
+        display: none;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .about-page {
+        height: auto;
+        padding: 40px 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .album-container {
+        grid-template-columns: 1fr;
+    }
+
+    .nav-links {
+        gap: 20px;
+    }
+
+    .nav-links a {
+        font-size: 0.65rem;
+    }
+}
+
+/* ============================================================
+   SCANLINE / CRT CINEMATIC EFFECT ON CARDS
+   ============================================================ */
+
+/* Moving scanlines via ::before, stacked on top of the image */
+.card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 3px,
+        rgba(0, 0, 0, 0.18) 3px,
+        rgba(0, 0, 0, 0.18) 4px
+    );
+    opacity: 0.6;
+    transition: opacity 0.5s var(--ease);
+    border-radius: inherit;
+}
+
+/* Scanlines fade out on hover — revealing the clean image beneath */
+.card:hover::before {
+    opacity: 0;
+}
+
+/* Rolling scan beam — moves top to bottom on hover */
+.card::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -100%;
+    height: 40%;
+    z-index: 3;
+    pointer-events: none;
+    background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(255, 255, 255, 0.03) 40%,
+        rgba(255, 255, 255, 0.07) 50%,
+        rgba(255, 255, 255, 0.03) 60%,
+        transparent 100%
+    );
+    opacity: 0;
+    transition: opacity 0.3s;
+    border-radius: inherit;
+}
+
+.card:hover::after {
+    opacity: 1;
+    animation: scanBeam 1.2s linear forwards;
+}
+
+@keyframes scanBeam {
+    from { top: -40%; }
+    to   { top: 110%; }
+}
+
+/* Subtle RGB chromatic aberration flicker on hover */
+.card:hover img {
+    animation: rgbFlicker 0.25s steps(1) 1;
+}
+
+@keyframes rgbFlicker {
+    0%   { filter: grayscale(0%) brightness(1.05); }
+    25%  { filter: grayscale(0%) brightness(1.05) hue-rotate(8deg) saturate(1.4); }
+    50%  { filter: grayscale(0%) brightness(1.1) contrast(1.1); }
+    75%  { filter: grayscale(0%) brightness(1.05) hue-rotate(-8deg) saturate(1.4); }
+    100% { filter: grayscale(0%) brightness(1.05); }
+}
+
+/* ============================================================
+   SMOOTH PAGE FADE-IN ON LOAD
+   ============================================================ */
+@keyframes pageFadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+body {
+    animation: pageFadeIn 0.9s var(--ease) both;
+}
